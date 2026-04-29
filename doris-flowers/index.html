@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>百晴 flower × 花藝設計</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+body{
+  margin:0;
+  font-family:"Noto Serif TC", serif;
+  background:#f7f7f5;
+  color:#222;
+  scroll-behavior:smooth;
+}
+.section{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:24px;
+  opacity:0;
+  transform:translateY(40px);
+  transition:all 0.8s ease;
+}
+.section.show{
+  opacity:1;
+  transform:translateY(0);
+}
+h1,h2{
+  letter-spacing:2px;
+  font-weight:400;
+  text-align:center;
+}
+.hero{
+  text-align:center;
+}
+.logo{
+  width:90px;
+  margin-bottom:16px;
+}
+.green{
+  color:#5f7d5a;
+}
+.block{
+  max-width:320px;
+  text-align:center;
+}
+img{
+  width:100%;
+  margin-top:16px;
+  border-radius:6px;
+}
+.button{
+  margin-top:20px;
+  padding:12px 24px;
+  border:1px solid #5f7d5a;
+  color:#5f7d5a;
+  text-decoration:none;
+  font-size:14px;
+  letter-spacing:1px;
+}
+.footer{
+  font-size:14px;
+  line-height:1.8;
+}
+</style>
+</head>
+<body>
+
+<section class="section hero">
+  <img src="logo.png" class="logo" />
+  <h1>FLOWER STUDIO</h1>
+  <p>百晴 flower × 花藝設計</p>
+</section>
+
+<section class="section">
+  <div class="block">
+    <h2 class="green">FLOWER SYMPHONY</h2>
+    <p>以花為詩，寫下生活的溫柔篇章</p>
+    <img src="flower1.jpg" />
+  </div>
+</section>
+
+<section class="section">
+  <div class="block">
+    <h2 class="green">LESS BUT BETTER</h2>
+    <p>少即是多，讓花更自由呼吸</p>
+    <img src="flower2.jpg" />
+  </div>
+</section>
+
+<section class="section">
+  <div class="block">
+    <h2 class="green">ORDER FLOWERS</h2>
+    <p>客製花禮・花藝設計・空間佈置</p>
+    <a href="https://line.me" class="button">LINE 訂購</a>
+  </div>
+</section>
+
+<section class="section footer">
+  <div class="block">
+    <h2>CONTACT</h2>
+    <p>
+      地址｜台北市松德路159號<br>
+      電話｜02-23462828
+    </p>
+  </div>
+</section>
+
+<script>
+const sections = document.querySelectorAll('.section');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+},{threshold:0.2});
+sections.forEach(sec=>observer.observe(sec));
+</script>
+
+</body>
+</html>
